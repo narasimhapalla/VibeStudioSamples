@@ -41,7 +41,7 @@ function App() {
             onClick={next}
             className="inline-flex items-center justify-center gap-2 rounded-lg bg-purple-600 px-6 py-3 text-sm sm:text-base font-semibold text-white shadow-md transition-all duration-200 hover:bg-purple-700 hover:shadow-lg focus:outline-none focus:ring-4 focus:ring-purple-300 active:scale-95"
           >
-            Say Hello in another language
+            Say Hello in another language !
           </button>
 
           <p className="mt-6 text-xs sm:text-sm text-gray-500">
