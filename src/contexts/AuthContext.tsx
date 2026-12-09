@@ -28,7 +28,7 @@ import { getIdentityService, logout as sdkLogout } from "../foundry/foundryServi
  * fails with "Invalid Provider Name", update this value to match the
  * Foundry console exactly.
  */
-const IDENTITY_PROVIDER = "Google";
+const IDENTITY_PROVIDER = "OAuthLogin";
 
 const STORAGE_KEY = "jalaapp1_auth_profile";
 
