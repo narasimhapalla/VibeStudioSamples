@@ -4,3 +4,8 @@ dist/
 .logs/
 .sys/
 .claude/
+
+# Leona — Foundry integration (auto-added, do not remove without care)
+.vs/
+.env.local
+.env.local.foundry

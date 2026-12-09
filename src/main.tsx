@@ -2,9 +2,12 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App'
 import './index.css'
+import { FoundryProvider } from "./foundry/useFoundry";
 
 createRoot(document.getElementById('root')!).render(
-  <StrictMode>
+  <FoundryProvider>
+    <StrictMode>
     <App />
   </StrictMode>,
+  </FoundryProvider>
 )
