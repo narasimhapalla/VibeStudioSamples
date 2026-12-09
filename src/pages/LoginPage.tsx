@@ -40,9 +40,15 @@ export function LoginPage() {
       navigate("/", { replace: true });
     } catch (err) {
       // Failure — stay on the login screen and surface the error.
-      setSignInError(
-        err instanceof Error ? err.message : "Sign-in failed. Please try again."
-      );
+      // Log the full raw SDK error (code + raw payload) to the console so it
+      // can be inspected via DevTools — the on-screen message is often
+      // truncated to just `errorMessage`.
+      // eslint-disable-next-line no-console
+      console.error("Foundry sign-in failed:", err);
+      const code = (err as { code?: string | number })?.code;
+      const baseMessage =
+        err instanceof Error ? err.message : "Sign-in failed. Please try again.";
+      setSignInError(code ? `${baseMessage} (code: ${code})` : baseMessage);
     }
   };
 
