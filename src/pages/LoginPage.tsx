@@ -38,6 +38,7 @@ export function LoginPage() {
       await signIn();
       // Success — leave the login screen and go to the home screen.
       navigate("/", { replace: true });
+      console.log('token from auth ',localStorage.getItem('TOKEN_STORAGE_KEY'))
     } catch (err) {
       // Failure — stay on the login screen and surface the error.
       // Log the full raw SDK error (code + raw payload) to the console so it
