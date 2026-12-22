@@ -1,0 +1,11 @@
+{
+  "technology": "vite",
+  "platform": "web",
+  "projectId": "6b17eecd5114704bb840f029",
+  "userId": "jala_pa@hcl-software.com",
+  "settings": {},
+  "pasetoToken": "v4.public.eyJzdWIiOiJ1c2VyOjgwNGI1YWFiLTAzZDEtNDYxYy1iMmY4LWU3ZGI3NjA2M2E1MyIsInRlbmFudCI6InRlbmFudDpoY2xzdy1sYWJzZXJ2aWNlcyIsInRlbmFudFNsdWciOiJoY2xzdy1sYWJzZXJ2aWNlcyIsIm5hbWVzcGFjZSI6InR4YWktaGNsc3ctbGFic2VydmljZXMiLCJkaXNwbGF5TmFtZSI6IkphbGEgUGFsbGEiLCJlbWFpbCI6ImphbGFfcGFAaGNsLXNvZnR3YXJlLmNvbSIsInJvbGVzIjpbIm1lbWJlciJdLCJlZnNNb3VudFBhdGgiOiIiLCJpYXQiOiIyMDI2LTEyLTA4VDExOjUwOjUyLjQ5NVoiLCJleHAiOiIyMDI2LTEyLTA4VDE5OjUwOjUyLjQ5NVoiLCJqdGkiOiI0NTRkNmIyNy01YTYyLTQzYzgtOTNkYy04ZjQ2MTM3NDY2Y2MifeQ7NpVrt3RBlqyPNIzsvYz5Bd0-VHbqrip6JwMxChwqthvulBUNYzCYRaXxbO_ewKNhfbmaqC0pF9EdLiZ_XAs.eyJraWQiOiI2MGU0N2EzMTNkZWE1NWI3In0",
+  "guardrailDecision": "error_fail_open",
+  "userSecrets": [],
+  "prompt": "create a sample hello world app"
+}

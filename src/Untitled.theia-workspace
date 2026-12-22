@@ -3,22 +3,5 @@
     {
       "path": "file:///Users/jalanarasimhulupalla/VibeStudioWorkspace/project64"
     }
-  ],
-  "settings": {
-    "ai-features.AiEnable.enableAI": true,
-    "ai-features.chat.bypassModelRequirement": true,
-    "ai-features.chat.defaultChatAgent": "leona",
-    "window.title": "",
-    "notification.timeout": 5000,
-    "files.exclude": {
-      "**/.git": false,
-      "**/.vs": true,
-      "**/.svn": true,
-      "**/.hg": true,
-      "**/CVS": true,
-      "**/.DS_Store": true,
-      "**/CLAUDE.md": true
-    },
-    "explorer.autoReveal": false
-  }
+  ]
 }
