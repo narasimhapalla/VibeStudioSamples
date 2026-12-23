@@ -181,56 +181,62 @@ export function HomePage() {
           ) : null}
 
           <div className="flex flex-col items-stretch gap-3 max-w-xs mx-auto">
-            <button
-              onClick={handleProductsClick}
-              disabled={productsLoading}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-purple-50 px-4 py-3 text-sm sm:text-base font-semibold text-purple-700 hover:bg-purple-100 focus:outline-none focus:ring-2 focus:ring-purple-300 disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {productsLoading ? (
-                <>
-                  <ButtonSpinner />
-                  Loading…
-                </>
-              ) : (
-                <>
-                  <span aria-hidden="true">🛒</span> Products
-                </>
-              )}
-            </button>
+            <div className="home-button-enter" style={{ animationDelay: "0ms" }}>
+              <button
+                onClick={handleProductsClick}
+                disabled={productsLoading}
+                className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-purple-50 px-4 py-3 text-sm sm:text-base font-semibold text-purple-700 hover:bg-purple-100 focus:outline-none focus:ring-2 focus:ring-purple-300 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {productsLoading ? (
+                  <>
+                    <ButtonSpinner />
+                    Loading…
+                  </>
+                ) : (
+                  <>
+                    <span aria-hidden="true">🛒</span> Products
+                  </>
+                )}
+              </button>
+            </div>
 
-            <button
-              onClick={handleUsersClick}
-              disabled={usersLoading}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-purple-50 px-4 py-3 text-sm sm:text-base font-semibold text-purple-700 hover:bg-purple-100 focus:outline-none focus:ring-2 focus:ring-purple-300 disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {usersLoading ? (
-                <>
-                  <ButtonSpinner />
-                  Loading…
-                </>
-              ) : (
-                <>
-                  <span aria-hidden="true">👥</span> Users
-                </>
-              )}
-            </button>
+            <div className="home-button-enter" style={{ animationDelay: "90ms" }}>
+              <button
+                onClick={handleUsersClick}
+                disabled={usersLoading}
+                className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-purple-50 px-4 py-3 text-sm sm:text-base font-semibold text-purple-700 hover:bg-purple-100 focus:outline-none focus:ring-2 focus:ring-purple-300 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {usersLoading ? (
+                  <>
+                    <ButtonSpinner />
+                    Loading…
+                  </>
+                ) : (
+                  <>
+                    <span aria-hidden="true">👥</span> Users
+                  </>
+                )}
+              </button>
+            </div>
 
-            <button
-              onClick={handleCartsClick}
-              disabled={cartsLoading}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-purple-50 px-4 py-3 text-sm sm:text-base font-semibold text-purple-700 hover:bg-purple-100 focus:outline-none focus:ring-2 focus:ring-purple-300 disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {cartsLoading ? (
-                <>
-                  <ButtonSpinner />
-                  Loading…
-                </>
-              ) : (
-                <>
-                  <span aria-hidden="true">🧺</span> Carts
-                </>
-              )}
-            </button>
+            <div className="home-button-enter" style={{ animationDelay: "180ms" }}>
+              <button
+                onClick={handleCartsClick}
+                disabled={cartsLoading}
+                className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-purple-50 px-4 py-3 text-sm sm:text-base font-semibold text-purple-700 hover:bg-purple-100 focus:outline-none focus:ring-2 focus:ring-purple-300 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {cartsLoading ? (
+                  <>
+                    <ButtonSpinner />
+                    Loading…
+                  </>
+                ) : (
+                  <>
+                    <span aria-hidden="true">🧺</span> Carts
+                  </>
+                )}
+              </button>
+            </div>
             { false && (
             <button
               onClick={() => navigate("/user-info")}
@@ -241,12 +247,14 @@ export function HomePage() {
             )
             }
 
-            <button
-              onClick={handleSignOut}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-lg border border-purple-200 px-4 py-3 text-sm sm:text-base font-semibold text-purple-600 hover:bg-purple-50 focus:outline-none focus:ring-2 focus:ring-purple-300"
-            >
-              Sign out
-            </button>
+            <div className="home-button-enter" style={{ animationDelay: "270ms" }}>
+              <button
+                onClick={handleSignOut}
+                className="w-full inline-flex items-center justify-center gap-2 rounded-lg border border-purple-200 px-4 py-3 text-sm sm:text-base font-semibold text-purple-600 hover:bg-purple-50 focus:outline-none focus:ring-2 focus:ring-purple-300"
+              >
+                Sign out
+              </button>
+            </div>
           </div>
         </div>
 

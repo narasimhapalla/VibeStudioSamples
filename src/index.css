@@ -181,3 +181,25 @@
 .cart-card-enter {
   animation: cart-card-enter 420ms ease-out both;
 }
+
+/* ----------------------------------------------------------------------
+ * Home screen button entrance (src/pages/HomePage.tsx) — each action
+ * button slides in moving left-to-right, and the buttons themselves are
+ * staggered top-to-bottom (the top button starts first, each one below it
+ * starts a little later) via an inline animation-delay per button.
+ * -------------------------------------------------------------------- */
+
+@keyframes home-button-enter {
+  from {
+    opacity: 0;
+    transform: translateX(-56px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.home-button-enter {
+  animation: home-button-enter 420ms ease-out both;
+}
