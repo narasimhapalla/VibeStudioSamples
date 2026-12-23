@@ -4,6 +4,7 @@ import { useIntegrationOperation } from "../foundry/useFoundry";
 import { normalizeProducts } from "../types/product";
 import { normalizeUsers } from "../types/user";
 import { normalizeCarts } from "../types/cart";
+import { useEffect, useState } from "react";
 
 /**
  * ⚠️ INTEGRATION SERVICE NAME / OPERATION — must exactly match (case-sensitive)
@@ -124,6 +125,15 @@ export function HomePage() {
     }
   };
 
+    const [animateHomeButton, setAnimateHomeButton] = useState(false);
+
+  useEffect(() => {
+    // Start animation after the screen mounts
+    requestAnimationFrame(() => {
+      setAnimateHomeButton(true);
+    });
+  }, []);
+
   return (
     <div className="min-h-screen w-full flex flex-col items-center justify-center bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 px-4 py-10">
       <main className="w-full max-w-xl">
@@ -181,7 +191,7 @@ export function HomePage() {
           ) : null}
 
           <div className="flex flex-col items-stretch gap-3 max-w-xs mx-auto">
-            <div className="home-button-enter" style={{ animationDelay: "0ms" }}>
+            <div className={animateHomeButton ? "home-button-enter" : ""} style={{ animationDelay: "0ms" }}>
               <button
                 onClick={handleProductsClick}
                 disabled={productsLoading}
@@ -200,7 +210,7 @@ export function HomePage() {
               </button>
             </div>
 
-            <div className="home-button-enter" style={{ animationDelay: "90ms" }}>
+            <div className={animateHomeButton ? "home-button-enter" : ""} style={{ animationDelay: "90ms" }}>
               <button
                 onClick={handleUsersClick}
                 disabled={usersLoading}
@@ -219,7 +229,7 @@ export function HomePage() {
               </button>
             </div>
 
-            <div className="home-button-enter" style={{ animationDelay: "180ms" }}>
+            <div className={animateHomeButton ? "home-button-enter" : ""} style={{ animationDelay: "180ms" }}>
               <button
                 onClick={handleCartsClick}
                 disabled={cartsLoading}
@@ -247,7 +257,7 @@ export function HomePage() {
             )
             }
 
-            <div className="home-button-enter" style={{ animationDelay: "270ms" }}>
+            <div className={animateHomeButton ? "home-button-enter" : ""} style={{ animationDelay: "270ms" }}>
               <button
                 onClick={handleSignOut}
                 className="w-full inline-flex items-center justify-center gap-2 rounded-lg border border-purple-200 px-4 py-3 text-sm sm:text-base font-semibold text-purple-600 hover:bg-purple-50 focus:outline-none focus:ring-2 focus:ring-purple-300"

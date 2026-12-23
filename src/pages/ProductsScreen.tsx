@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import type { Product } from "../types/product";
 import {
@@ -35,7 +35,7 @@ function statusBadgeClasses(status: string | null): string {
 
 function ProductCard({ product }: { product: Product }) {
   return (
-    <div className="bg-white/90 backdrop-blur-sm rounded-2xl shadow-md border border-purple-100 p-5 flex flex-col gap-3 hover:shadow-lg transition-shadow duration-200">
+    <div className="bg-white/90 backdrop-blur-sm rounded-2xl shadow-md border border-purple-100 p-5 flex flex-col gap-3 hover:shadow-lg transition-shadow duration-200 products-home-enter">
       <div className="flex items-start justify-between gap-3">
         <h3 className="text-base sm:text-lg font-bold text-gray-900 leading-snug">
           {product.description ?? "Untitled product"}
@@ -92,6 +92,16 @@ interface ProductsNavigationState {
 }
 
 export function ProductsScreen() {
+
+  const [animateProductCards, setAnimateProductCards] = useState(false);
+
+  useEffect(() => {
+    // Start animation after the screen mounts
+    requestAnimationFrame(() => {
+      setAnimateProductCards(true);
+    });
+  }, []);
+
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -152,6 +162,7 @@ export function ProductsScreen() {
   };
 
   return (
+    <div clasName = {animateProductCards ? "home-button-enter" : ""} >
     <div className="min-h-screen w-full flex flex-col items-center bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 px-4 py-10">
       <main className="w-full max-w-5xl">
         <div className="flex items-center justify-between mb-6 gap-4">
@@ -329,6 +340,7 @@ export function ProductsScreen() {
           </p>
         </div>
       </main>
+    </div>
     </div>
   );
 }
