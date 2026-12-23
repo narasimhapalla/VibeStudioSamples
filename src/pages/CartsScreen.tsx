@@ -115,11 +115,19 @@ export function CartsScreen() {
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {carts.map((cart, idx) => (
-              <CartCard
+              <div
                 key={cart.id ?? idx}
-                cart={cart}
-                onSelect={() => handleSelectCart(cart)}
-              />
+                className="cart-card-enter"
+                // Each card slides in moving right-to-left (see the
+                // `cart-card-enter` keyframes), and the cards themselves
+                // cascade in that same right-to-left order — the last card
+                // in the grid starts first (delay 0), the first card starts
+                // last — so the whole list appears to load from right to
+                // left, not just each card's own motion.
+                style={{ animationDelay: `${(carts.length - 1 - idx) * 70}ms` }}
+              >
+                <CartCard cart={cart} onSelect={() => handleSelectCart(cart)} />
+              </div>
             ))}
           </div>
         )}

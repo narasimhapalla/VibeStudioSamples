@@ -14,14 +14,16 @@ import { Routes, useLocation } from "react-router-dom";
  * (`onAnimationEnd`), at which point the new route plays its entrance
  * animation.
  *
- * Two animation families (see src/index.css):
+ * Three animation families (see src/index.css):
  *  - "slide" — Home <-> Products / Users / Carts (and Login / User Info):
  *              horizontal slide + fade, direction depends on whether the
  *              navigation is "forward" (into a deeper screen) or "backward".
- *  - "zoom"  — list -> details screens (UserDetail, CartDetails): a scale+
- *              fade motion, deliberately different from "slide" so drilling
- *              into a single record reads differently from moving between
- *              top-level screens.
+ *  - "zoom"  — Users -> UserDetail: a scale+fade motion, deliberately
+ *              different from "slide" so drilling into a single record
+ *              reads differently from moving between top-level screens.
+ *  - "flip"  — Carts -> CartDetails: a 3D card-flip that expands outward
+ *              from the center, deliberately different again from both
+ *              "slide" and "zoom".
  * ----------------------------------------------------------------------------
  */
 
@@ -42,11 +44,11 @@ function depthOf(pathname: string): number {
   return ROUTE_DEPTH[pathname] ?? 0;
 }
 
-// Details screens get the distinct "zoom" treatment; everything else slides.
-function variantOf(pathname: string): "zoom" | "slide" {
-  return pathname === "/user-detail" || pathname === "/cart-details"
-    ? "zoom"
-    : "slide";
+// Each details screen gets its own distinct treatment; everything else slides.
+function variantOf(pathname: string): "zoom" | "flip" | "slide" {
+  if (pathname === "/cart-details") return "flip";
+  if (pathname === "/user-detail") return "zoom";
+  return "slide";
 }
 
 type Stage = "enter" | "exit";
@@ -84,17 +86,21 @@ export function PageTransition({ children }: { children: ReactNode }) {
   const direction = directionRef.current;
 
   const animationClass =
-    variant === "zoom"
+    variant === "flip"
       ? stage === "exit"
-        ? "page-zoom-exit"
-        : "page-zoom-enter"
-      : stage === "exit"
-        ? direction === "forward"
-          ? "page-slide-exit-forward"
-          : "page-slide-exit-backward"
-        : direction === "forward"
-          ? "page-slide-enter-forward"
-          : "page-slide-enter-backward";
+        ? "page-flip-exit"
+        : "page-flip-enter"
+      : variant === "zoom"
+        ? stage === "exit"
+          ? "page-zoom-exit"
+          : "page-zoom-enter"
+        : stage === "exit"
+          ? direction === "forward"
+            ? "page-slide-exit-forward"
+            : "page-slide-exit-backward"
+          : direction === "forward"
+            ? "page-slide-enter-forward"
+            : "page-slide-enter-backward";
 
   return (
     <div onAnimationEnd={handleAnimationEnd} className={animationClass}>
